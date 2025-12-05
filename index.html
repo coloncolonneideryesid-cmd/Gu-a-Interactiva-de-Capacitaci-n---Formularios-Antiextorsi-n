@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Capacitación - Barranquilla Libre de Extorsión</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-warning {
+            border-left-color: #f5576c;
+            background: #fff5f7;
+        }
+
+        .card-success {
+            border-left-color: #4caf50;
+            background: #f1f8f4;
+        }
+
+        .card-info {
+            border-left-color: #2196f3;
+            background: #f0f7ff;
+        }
+
+        .eje-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .eje-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        .eje-card h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .eje-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #667eea;
+        }
+
+        .eje-details.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 1000px; }
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        .error-list li:before {
+            content: "✗ ";
+            color: #f5576c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .ejemplo {
+            background: #fff9e6;
+            border: 2px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .ejemplo h4 {
+            color: #d4a500;
+            margin-top: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .badge-obligatorio {
+            background: #f5576c;
+            color: white;
+        }
+
+        .badge-opcional {
+            background: #2196f3;
+            color: white;
+        }
+
+        .badge-condicional {
+            background: #ff9800;
+            color: white;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .nav-tab {
+                width: 100%;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Guía de Capacitación</h1>
+            <p>Estrategia Integral Conjunta "Barranquilla Libre de Extorsión"</p>
+            <p style="font-size: 0.9em; color: #999; margin-top: 10px;">Diligenciamiento de Formularios - Sistema de Registro y Seguimiento</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('introduccion')">🏠 Inicio</button>
+            <button class="nav-tab" onclick="showSection('aspectos')">📝 Aspectos Generales</button>
+            <button class="nav-tab" onclick="showSection('ejes')">🎯 Guía por Eje</button>
+            <button class="nav-tab" onclick="showSection('buenas-practicas')">✅ Buenas Prácticas</button>
+            <button class="nav-tab" onclick="showSection('errores')">❌ Errores Comunes</button>
+            <button class="nav-tab" onclick="showSection('seguridad')">🔒 Seguridad</button>
+            <button class="nav-tab" onclick="showSection('faq')">❓ FAQ</button>
+            <button class="nav-tab" onclick="showSection('contacto')">📞 Contacto</button>
+        </div>
+
+        <!-- SECCIÓN: INTRODUCCIÓN -->
+        <div id="introduccion" class="content-section active">
+            <h2>📖 Introducción</h2>
+            
+            <div class="card card-info">
+                <h3>¿Qué es la Estrategia "Barranquilla Libre de Extorsión"?</h3>
+                <p>Es una iniciativa integral y coordinada que busca prevenir, combatir y erradicar el delito de extorsión en Barranquilla mediante <strong>7 ejes estratégicos</strong> de acción.</p>
+            </div>
+
+            <h3>Objetivos de los Formularios</h3>
+            <div class="card card-success">
+                <h4>Objetivo General</h4>
+                <p>Crear un sistema de información integral que permita el seguimiento, evaluación y mejora continua de la Estrategia Antiextorsión.</p>
+            </div>
+
+            <h4>Objetivos Específicos:</h4>
+            <ul class="checklist">
+                <li>Registrar todas las actividades de cada eje de manera sistemática</li>
+                <li>Estandarizar la información para facilitar análisis comparativos</li>
+                <li>Georreferenciar las acciones para análisis territorial</li>
+                <li>Cuantificar resultados e impactos</li>
+                <li>Identificar buenas prácticas y áreas de mejora</li>
+                <li>Facilitar la coordinación interinstitucional</li>
+                <li>Generar evidencia para la rendición de cuentas</li>
+            </ul>
+
+            <h3>Los 7 Ejes Estratégicos</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div class="card">
+                    <h4 style="color: #667eea;">🎯 Eje 1: Prevención Comunitaria y Educación</h4>
+                    <p>Actividades educativas y de sensibilización en la comunidad.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #667eea;">🤝 Eje 2: Atención Integral a Víctimas</h4>
+                    <p>Atención, protección y seguimiento a víctimas de extorsión.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #667eea;">🔍 Eje 3: Inteligencia Territorial</h4>
+                    <p>Análisis criminal y mapeo de zonas de riesgo.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #667eea;">🤝 Eje 4: Coordinación Interinstitucional</h4>
+                    <p>Trabajo conjunto entre entidades y judicialización.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #667eea;">💻 Eje 5: Tecnología y Denuncia Digital</h4>
+                    <p>Implementación de herramientas tecnológicas.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #667eea;">📚 Eje 6: Formación y Profesionalización</h4>
+                    <p>Capacitación del personal involucrado.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #667eea;">📢 Eje 7: Comunicación Estratégica</h4>
+                    <p>Campañas y acciones de comunicación pública.</p>
+                </div>
+            </div>
+
+            <div class="card card-warning" style="margin-top: 30px;">
+                <h4>⚠️ Importancia del Registro Correcto</h4>
+                <p><strong>El diligenciamiento correcto NO es solo un trámite administrativo.</strong></p>
+                <p>Es una herramienta fundamental para proteger víctimas, capturar extorsionistas, prevenir nuevos casos y mejorar nuestras estrategias.</p>
+                <p style="font-weight: bold; color: #f5576c; margin-top: 15px;">Cada formulario bien diligenciado es un paso hacia una Barranquilla libre de extorsión.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: ASPECTOS GENERALES -->
+        <div id="aspectos" class="content-section">
+            <h2>📝 Aspectos Generales del Diligenciamiento</h2>
+
+            <h3>¿Quién debe diligenciar los formularios?</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="card card-success">
+                    <h4>✅ SÍ debe diligenciar:</h4>
+                    <ul>
+                        <li>El responsable directo de la actividad</li>
+                        <li>Funcionario designado con conocimiento del caso</li>
+                        <li>Personal capacitado en el diligenciamiento</li>
+                    </ul>
+                </div>
+                <div class="card card-warning">
+                    <h4>❌ NO debe diligenciar:</h4>
+                    <ul>
+                        <li>Personas sin información directa</li>
+                        <li>Personal no autorizado para información sensible</li>
+                        <li>Terceros sin relación con la actividad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>¿Cuándo diligenciar?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Formulario</th>
+                        <th>Momento Ideal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Eje 1: Prevención</td>
+                        <td>Máximo 48 horas después de la actividad</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 2: Atención a Víctimas</td>
+                        <td>Al momento del primer contacto y actualizar en cada seguimiento</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 3: Inteligencia</td>
+                        <td>Al finalizar el análisis o reporte</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 4: Coordinación</td>
+                        <td>Dentro de las 72 horas posteriores</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 5: Tecnología</td>
+                        <td>Según periodicidad del reporte (diario, semanal, mensual)</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 6: Formación</td>
+                        <td>Al finalizar la actividad formativa</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 7: Comunicación</td>
+                        <td>Durante la campaña y al finalizar</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Principios Básicos</h3>
+            <div class="card">
+                <ul class="checklist">
+                    <li><strong>COMPLETITUD:</strong> Llenar todos los campos obligatorios</li>
+                    <li><strong>VERACIDAD:</strong> Información real y verificable</li>
+                    <li><strong>CLARIDAD:</strong> Redacción clara y precisa</li>
+                    <li><strong>OPORTUNIDAD:</strong> Diligenciar en los tiempos establecidos</li>
+                    <li><strong>CONFIDENCIALIDAD:</strong> Proteger datos sensibles</li>
+                    <li><strong>EVIDENCIA:</strong> Adjuntar documentos de soporte</li>
+                </ul>
+            </div>
+
+            <h3>Tipos de Campos</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-obligatorio">Obligatorio</span></td>
+                        <td>Debe llenarse siempre</td>
+                        <td>Nombre de la actividad</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-opcional">Opcional</span></td>
+                        <td>Se llena si aplica</td>
+                        <td>Observaciones adicionales</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-condicional">Condicional</span></td>
+                        <td>Se llena si se cumple condición</td>
+                        <td>"Si respondió Sí, especifique..."</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Códigos y Nomenclatura</h3>
+            <div class="card card-info">
+                <h4>Use códigos únicos para identificar registros:</h4>
+                <ul>
+                    <li><strong>Eje 1:</strong> PREV-2025-001, PREV-2025-002...</li>
+                    <li><strong>Eje 2:</strong> VIC-2025-001, VIC-2025-002...</li>
+                    <li><strong>Eje 3:</strong> INT-2025-001, INT-2025-002...</li>
+                    <li><strong>Eje 4:</strong> COORD-2025-001, COORD-2025-002...</li>
+                    <li><strong>Eje 5:</strong> TEC-2025-001, TEC-2025-002...</li>
+                    <li><strong>Eje 6:</strong> FORM-2025-001, FORM-2025-002...</li>
+                    <li><strong>Eje 7:</strong> COM-2025-001, COM-2025-002...</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: GUÍA POR EJE -->
+        <div id="ejes" class="content-section">
+            <h2>🎯 Guía por Eje Estratégico</h2>
+            <p>Haga clic en cada eje para ver información detallada:</p>
+
+            <div class="eje-card" onclick="toggleEje('eje1')">
+                <h3>🎯 Eje 1: Prevención Comunitaria y Educación</h3>
+                <p>Registro de actividades preventivas y educativas en la comunidad</p>
+                <div id="eje1" class="eje-details">
+                    <h4>¿Qué registrar?</h4>
+                    <ul>
+                        <li>Jornadas de prevención</li>
+                        <li>Talleres comunitarios</li>
+                        <li>Charlas en colegios</li>
+                        <li>Campañas pedagógicas</li>
+                        <li>Visitas puerta a puerta</li>
+                    </ul>
+                    
+                    <div class="card card-warning">
+                        <h4>📋 Aspectos Críticos</h4>
+                        <ul>
+                            <li>SIEMPRE elabore acta formal</li>
+                            <li>Incluya lista de asistencia con firmas</li>
+                            <li>Documente compromisos específicos con responsables y plazos</li>
+                            <li>Use matriz de compromisos estándar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eje-card" onclick="toggleEje('eje5')">
+                <h3>💻 Eje 5: Tecnología y Denuncia Digital</h3>
+                <p>Implementaciones tecnológicas y denuncias digitales</p>
+                <div id="eje5" class="eje-details">
+                    <h4>¿Qué registrar?</h4>
+                    <ul>
+                        <li>Implementación de nuevas tecnologías</li>
+                        <li>Denuncias recibidas por canales digitales</li>
+                        <li>Análisis de datos y big data</li>
+                        <li>Sistemas de videovigilancia</li>
+                        <li>Aplicaciones móviles y botones de pánico</li>
+                    </ul>
+                    
+                    <div class="card card-info">
+                        <h4>📊 Métricas Clave</h4>
+                        <ul>
+                            <li>Tiempo de respuesta a denuncias</li>
+                            <li>Uptime de sistemas (disponibilidad)</li>
+                            <li>Tasa de resolución de casos</li>
+                            <li>Alcance y cobertura</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eje-card" onclick="toggleEje('eje6')">
+                <h3>📚 Eje 6: Formación y Profesionalización Antiextorsión</h3>
+                <p>Actividades de capacitación y formación de personal</p>
+                <div id="eje6" class="eje-details">
+                    <h4>¿Qué registrar?</h4>
+                    <ul>
+                        <li>Cursos y talleres de formación</li>
+                        <li>Capacitaciones especializadas</li>
+                        <li>Diplomados y certificaciones</li>
+                        <li>Entrenamientos operativos</li>
+                    </ul>
+                    
+                    <div class="card card-success">
+                        <h4>✅ Evaluación del Aprendizaje</h4>
+                        <ul>
+                            <li>Realice pre-test y post-test</li>
+                            <li>Mida mejora en conocimientos</li>
+                            <li>Documente aplicación práctica</li>
+                            <li>Establezca seguimiento post-formación</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eje-card" onclick="toggleEje('eje7')">
+                <h3>📢 Eje 7: Comunicación Estratégica</h3>
+                <p>Campañas y acciones de comunicación pública</p>
+                <div id="eje7" class="eje-details">
+                    <h4>¿Qué registrar?</h4>
+                    <ul>
+                        <li>Campañas publicitarias</li>
+                        <li>Publicaciones en redes sociales</li>
+                        <li>Eventos y ruedas de prensa</li>
+                        <li>Material comunicacional</li>
+                        <li>Medición de impacto</li>
+                    </ul>
+                    
+                    <div class="card card-info">
+                        <h4>📈 Métricas Digitales</h4>
+                        <ul>
+                            <li><strong>Alcance:</strong> Personas alcanzadas</li>
+                            <li><strong>Impresiones:</strong> Veces que se vio el contenido</li>
+                            <li><strong>Engagement:</strong> Interacciones (me gusta, comentarios, compartidos)</li>
+                            <li><strong>Conversiones:</strong> Denuncias generadas</li>
+                            <li><strong>Sentimiento:</strong> Positivo/negativo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: BUENAS PRÁCTICAS -->
+        <div id="buenas-practicas" class="content-section">
+            <h2>✅ Buenas Prácticas</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3 style="color: #4caf50;">✓ DO's (Haga esto)</h3>
+                    <div class="card card-success">
+                        <ul class="checklist">
+                            <li>Diligenciar de forma inmediata (máximo 48 horas)</li>
+                            <li>Ser específico y detallado con números exactos</li>
+                            <li>Adjuntar evidencias (fotos, documentos, listas)</li>
+                            <li>Revisar antes de enviar</li>
+                            <li>Georreferenciar correctamente con Google Maps</li>
+                            <li>Proteger datos sensibles</li>
+                            <li>Actualizar registros en seguimiento</li>
+                            <li>Solicitar apoyo cuando tenga dudas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="color: #f5576c;">✗ DON'Ts (No haga esto)</h3>
+                    <div class="card card-warning">
+                        <ul class="error-list">
+                            <li>Dejar campos obligatorios vacíos</li>
+                            <li>Usar lenguaje ambiguo ("varios", "algunos", "muchos")</li>
+                            <li>Copiar y pegar entre formularios</li>
+                            <li>Exponer identidades de víctimas</li>
+                            <li>Diligenciar sin información directa</li>
+                            <li>Olvidar las evidencias</li>
+                            <li>Ignorar el seguimiento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Comparación: Registro Malo vs Bueno</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="card card-warning">
+                    <h4>❌ Registro Incompleto (MAL)</h4>
+                    <div class="code-block">
+Nombre: Jornada en el mercado
+Descripción: Se hizo prevención
+Fecha: 10 de noviembre
+Participantes: Varios comerciantes
+Resultado: Bien
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <h4>✅ Registro Completo (BIEN)</h4>
+                    <div class="code-block">
+Código: PREV-2025-087
+Nombre: Jornada "Comercio Libre de Extorsión"
+Descripción: Capacitación sobre identificación 
+de extorsión, canales de denuncia (165, App), 
+medidas de autoprotección. Stand informativo 
+con Gaula, Policía y Seguridad Distrital.
+
+Fecha: 10 de noviembre de 2025, 9:00-14:00
+Dirección: Mercado Público, Cra 46 con Calle 45
+Coordenadas: 10.9985, -74.7892
+Localidad: Norte Centro Histórico
+
+Participantes: 78 comerciantes (45 mujeres, 
+33 hombres), edades 35-60 años
+
+Resultados:
+- 78 capacitados
+- 5 denuncias canalizadas
+- Grupo WhatsApp con 52 comerciantes
+- 20 solicitudes de asesoría
+
+Evidencias: 8 fotos, lista 78 firmas
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: ERRORES COMUNES -->
+        <div id="errores" class="content-section">
+            <h2>❌ Errores Comunes a Evitar</h2>
+
+            <div class="card card-warning">
+                <h3>Error 1: Georeferenciación Incorrecta</h3>
+                <p><strong>Problema:</strong> Coordenadas que no corresponden al lugar</p>
+                <p><strong>Solución:</strong></p>
+                <ul>
+                    <li>Use Google Maps</li>
+                    <li>Formato correcto: 10.9685, -74.7813 (sin espacios extras)</li>
+                    <li>Verifique con vista de satélite</li>
+                </ul>
+            </div>
+
+            <div class="card card-warning">
+                <h3>Error 2: Información Genérica</h3>
+                <p><strong>Problema:</strong> "Se realizó actividad con la comunidad"</p>
+                <p><strong>Solución:</strong> "Taller de prevención con 35 comerciantes del sector Las Nieves sobre canales de denuncia y autoprotección"</p>
+            </div>
+
+            <div class="card card-warning">
+                <h3>Error 3: No Adjuntar Evidencias</h3>
+                <p><strong>Problema:</strong> Formulario sin fotos ni documentos</p>
+                <p><strong>Solución:</strong> Siempre incluya mínimo 3 evidencias fotográficas y lista de asistencia</p>
+            </div>
+
+            <div class="card card-warning">
+                <h3>Error 4: Confundir Tipos de Actividad</h3>
+                <p><strong>Problema:</strong> Registrar un operativo de captura en el formulario de prevención</p>
+                <p><strong>Solución:</strong> Use el formulario correcto según el eje</p>
+            </div>
+
+            <div class="card card-warning">
+                <h3>Error 5: Inconsistencia en Datos</h3>
+                <p><strong>Problema:</strong> "40 inscritos" y "52 que finalizaron"</p>
+                <p><strong>Solución:</strong> Los números deben ser lógicos y consistentes</p>
+            </div>
+
+            <div class="card card-warning">
+                <h3>Error 6: No Hacer Seguimiento</h3>
+                <p><strong>Problema:</strong> Casos que quedan abiertos indefinidamente</p>
+                <p><strong>Solución:</strong> Establezca recordatorios para actualizar casos</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: SEGURIDAD -->
+        <div id="seguridad" class="content-section">
+            <h2>🔒 Protocolos de Seguridad y Confidencialidad</h2>
+
+            <h3>Clasificación de la Información</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nivel</th>
+                        <th>Definición</th>
+                        <th>Ejemplo</th>
+                        <th>Acceso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge" style="background: #4caf50;">PÚBLICO</span></td>
+                        <td>Información de libre acceso</td>
+                        <td>Estadísticas generales, campañas</td>
+                        <td>Todos</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge" style="background: #2196f3;">USO OFICIAL</span></td>
+                        <td>Para uso institucional</td>
+                        <td>Reportes internos</td>
+                        <td>Personal autorizado</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge" style="background: #ff9800;">RESERVADO</span></td>
+                        <td>Sensible pero no crítica</td>
+                        <td>Planes operativos</td>
+                        <td>Nivel coordinación</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge" style="background: #f5576c;">CONFIDENCIAL</span></td>
+                        <td>Datos personales, casos</td>
+                        <td>Identidad de víctimas</td>
+                        <td>Caso por caso</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge" style="background: #9c27b0;">SECRETO</span></td>
+                        <td>Inteligencia operacional</td>
+                        <td>Informantes, operativos en curso</td>
+                        <td>Alto nivel</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card card-warning">
+                <h3>⚖️ Ley 1581 de 2012 - Protección de Datos Personales</h3>
+                <h4>DEBE cumplir:</h4>
+                <ul class="checklist">
+                    <li>Solicitar autorización para uso de datos personales</li>
+                    <li>Informar el uso que se dará a los datos</li>
+                    <li>Garantizar seguridad de la información</li>
+                    <li>Permitir rectificación o eliminación si se solicita</li>
+                    <li>No compartir con terceros sin autorización</li>
+                </ul>
+            </div>
+
+            <div class="card card-warning">
+                <h3>🛡️ Protección de Víctimas</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h4>❌ NUNCA divulgue:</h4>
+                        <ul class="error-list">
+                            <li>Nombre completo de la víctima</li>
+                            <li>Dirección exacta</li>
+                            <li>Números telefónicos</li>
+                            <li>Fotografías identificables</li>
+                            <li>Información sobre familiares</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>✅ SÍ puede incluir:</h4>
+                        <ul class="checklist">
+                            <li>Código de caso (VIC-2025-089)</li>
+                            <li>Tipo de víctima (comerciante)</li>
+                            <li>Zona general (Barrio Las Nieves)</li>
+                            <li>Georeferenciación de zona</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: FAQ -->
+        <div id="faq" class="content-section">
+            <h2>❓ Preguntas Frecuentes (FAQ)</h2>
+
+            <h3>Generales</h3>
+            <div class="card">
+                <h4>P: ¿Qué hago si no tengo toda la información?</h4>
+                <p><strong>R:</strong> Llene lo que tenga disponible y marque como "pendiente de completar". Establezca plazo para obtener datos faltantes. Nunca invente información.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Puedo modificar un formulario ya enviado?</h4>
+                <p><strong>R:</strong> Sí, los formularios pueden actualizarse. Use la función de edición y registre la fecha de modificación.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Cuánto tiempo debo conservar las evidencias?</h4>
+                <p><strong>R:</strong> Mínimo 5 años. Los casos judiciales requieren conservación hasta cierre definitivo del proceso.</p>
+            </div>
+
+            <h3>Eje 1: Prevención</h3>
+            <div class="card">
+                <h4>P: ¿Debo registrar cada visita puerta a puerta?</h4>
+                <p><strong>R:</strong> Si son muchas en un solo día, puede agruparlas en una jornada. Si son en días diferentes, regístrelas por separado.</p>
+            </div>
+
+            <h3>Eje 2: Atención a Víctimas</h3>
+            <div class="card">
+                <h4>P: ¿Cuántas veces debo actualizar un caso?</h4>
+                <p><strong>R:</strong> Cada vez que haya un contacto significativo: atención inicial, seguimientos, cambios de estado, cierre.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Qué hago si la víctima no quiere dar información?</h4>
+                <p><strong>R:</strong> Respete la decisión. Registre solo lo que autorice compartir. Marque "información restringida".</p>
+            </div>
+
+            <h3>Eje 3: Inteligencia</h3>
+            <div class="card">
+                <h4>P: ¿Puedo compartir reportes de inteligencia por WhatsApp?</h4>
+                <p><strong>R:</strong> NO. Use canales oficiales seguros. WhatsApp solo para coordinaciones generales no sensibles.</p>
+            </div>
+
+            <h3>Eje 5: Tecnología</h3>
+            <div class="card">
+                <h4>P: ¿Cada denuncia digital debe tener formulario?</h4>
+                <p><strong>R:</strong> No, las denuncias se registran en el sistema. Use el formulario para reportes periódicos o implementaciones nuevas.</p>
+            </div>
+
+            <h3>Eje 6: Formación</h3>
+            <div class="card">
+                <h4>P: ¿Cómo evalúo si no hay examen formal?</h4>
+                <p><strong>R:</strong> Puede usar participación, trabajos prácticos, casos resueltos, o autoevaluación de competencias adquiridas.</p>
+            </div>
+
+            <h3>Eje 7: Comunicación</h3>
+            <div class="card">
+                <h4>P: ¿Debo registrar cada publicación en redes sociales?</h4>
+                <p><strong>R:</strong> No individualmente. Agrupe por campaña o período (semanal/mensual). Registre las métricas consolidadas.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: CONTACTO -->
+        <div id="contacto" class="content-section">
+            <h2>📞 Soporte y Contacto</h2>
+
+            <div class="contact-info">
+                <h3 style="color: white; margin-top: 0;">Mesa de Ayuda</h3>
+                <p><span class="icon">📧</span> <a href="mailto:estrategia.antiextorsion@barranquilla.gov.co">estrategia.antiextorsion@barranquilla.gov.co</a></p>
+                <p><span class="icon">📱</span> WhatsApp: +57 300 123 4567 (Lun-Vie 8am-5pm)</p>
+                <p><span class="icon">🌐</span> <a href="http://www.barranquilla.gov.co/antiextorsion">www.barranquilla.gov.co/antiextorsion</a></p>
+            </div>
+
+            <h3>Responsables por Eje</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eje</th>
+                        <th>Responsable</th>
+                        <th>Contacto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Eje 1: Prevención</td>
+                        <td>Coordinador de Prevención</td>
+                        <td>prev@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 2: Atención a Víctimas</td>
+                        <td>Coordinador de Atención</td>
+                        <td>victimas@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 3: Inteligencia</td>
+                        <td>Jefe de Análisis Criminal</td>
+                        <td>inteligencia@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 4: Coordinación</td>
+                        <td>Secretario Técnico</td>
+                        <td>coordinacion@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 5: Tecnología</td>
+                        <td>Jefe de Tecnología</td>
+                        <td>tecnologia@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 6: Formación</td>
+                        <td>Coordinador de Formación</td>
+                        <td>formacion@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Eje 7: Comunicación</td>
+                        <td>Director de Comunicaciones</td>
+                        <td>comunicaciones@barranquilla.gov.co</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card card-info" style="margin-top: 30px;">
+                <h3>📋 Checklist de Verificación Antes de Enviar</h3>
+                <ul class="checklist">
+                    <li>Código único asignado</li>
+                    <li>Todos los campos obligatorios completos</li>
+                    <li>Fechas correctas</li>
+                    <li>Dirección y coordenadas verificadas</li>
+                    <li>Números exactos (no aproximaciones)</li>
+                    <li>Redacción clara y sin errores</li>
+                    <li>Evidencias adjuntas (fotos, documentos)</li>
+                    <li>Datos personales protegidos</li>
+                    <li>Nivel de clasificación marcado</li>
+                    <li>Datos del responsable completos</li>
+                </ul>
+            </div>
+
+            <div class="card card-success" style="margin-top: 20px; text-align: center;">
+                <h3>🎯 Mensaje Final</h3>
+                <p style="font-size: 1.2em; line-height: 1.8;">
+                    <strong>El diligenciamiento correcto de estos formularios NO es solo un trámite administrativo.</strong>
+                </p>
+                <p style="font-size: 1.1em; margin-top: 15px;">
+                    Es una herramienta fundamental para proteger a las víctimas, capturar extorsionistas, prevenir nuevos casos y mejorar nuestras estrategias.
+                </p>
+                <p style="font-size: 1.3em; color: #4caf50; font-weight: bold; margin-top: 20px;">
+                    Cada formulario bien diligenciado es un paso hacia una Barranquilla libre de extorsión.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remover clase active de todos los tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Activar el tab correspondiente
+            event.target.classList.add('active');
+
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleEje(ejeId) {
+            const ejeDetails = document.getElementById(ejeId);
+            ejeDetails.classList.toggle('active');
+        }
+
+        // Funcionalidad de búsqueda (si se agrega un campo de búsqueda)
+        function searchContent(query) {
+            const sections = document.querySelectorAll('.content-section');
+            const searchTerm = query.toLowerCase();
+
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html><div class="card card-warning">
+                        <h4>⚠️ Aspectos Críticos</h4>
+                        <ol>
+                            <li><strong>Georeferenciación:</strong> Use Google Maps para coordenadas exactas (Formato: 10.9685, -74.7813)</li>
+                            <li><strong>Población beneficiaria:</strong> Sea específico. No "varias personas", sino "35 comerciantes del sector Las Américas"</li>
+                            <li><strong>Evidencias:</strong> Mínimo 3 fotos, sin exponer rostros de menores sin autorización</li>
+                            <li><strong>Compromisos:</strong> Documente acuerdos concretos, no generalidades</li>
+                        </ol>
+                    </div>
+
+                    <div class="ejemplo">
+                        <h4>✅ Ejemplo de Buen Registro</h4>
+                        <p><strong>Nombre:</strong> Jornada Antiextorsión Barrio Boston</p>
+                        <p><strong>Descripción:</strong> Capacitación a 40 tenderos sobre canales de denuncia, protocolos de seguridad y cultura de la no violencia</p>
+                        <p><strong>Fecha:</strong> 15 de noviembre de 2025</p>
+                        <p><strong>Dirección:</strong> Parque Principal Barrio Boston, Calle 45 #23-10</p>
+                        <p><strong>Coordenadas:</strong> 10.9892, -74.7965</p>
+                        <p><strong>Resultado:</strong> 40 participantes, 8 denuncias canalizadas, creación de grupo WhatsApp para alertas con 25 miembros</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eje-card" onclick="toggleEje('eje2')">
+                <h3>🤝 Eje 2: Atención Integral a Víctimas</h3>
+                <p>Documentación de casos de atención a víctimas de extorsión</p>
+                <div id="eje2" class="eje-details">
+                    <h4>¿Qué registrar?</h4>
+                    <ul>
+                        <li>Casos nuevos de víctimas</li>
+                        <li>Seguimientos a casos en proceso</li>
+                        <li>Servicios de atención prestados</li>
+                        <li>Medidas de protección implementadas</li>
+                        <li>Cierre de casos</li>
+                    </ul>
+                    
+                    <div class="card card-warning">
+                        <h4>🔒 CONFIDENCIALIDAD TOTAL</h4>
+                        <ul class="error-list">
+                            <li>NUNCA incluya nombres completos en campos no seguros</li>
+                            <li>Use códigos: VIC-001, VIC-002</li>
+                            <li>Marque siempre el nivel de confidencialidad</li>
+                            <li>No comparta por canales inseguros</li>
+                        </ul>
+                    </div>
+
+                    <h4>Datos Sensibles - Manejo Especial</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Información</th>
+                                <th>Cómo Registrarla</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nombre de víctima</td>
+                                <td>Solo en sistema seguro, NO en formulario público</td>
+                            </tr>
+                            <tr>
+                                <td>Dirección exacta</td>
+                                <td>Solo con autorización y en campos protegidos</td>
+                            </tr>
+                            <tr>
+                                <td>Teléfono</td>
+                                <td>Encriptado o en base segura</td>
+                            </tr>
+                            <tr>
+                                <td>Montos pagados</td>
+                                <td>Puede registrarse en rangos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="eje-card" onclick="toggleEje('eje3')">
+                <h3>🔍 Eje 3: Inteligencia Territorial y Análisis Criminal</h3>
+                <p>Análisis de patrones criminales y contextos territoriales</p>
+                <div id="eje3" class="eje-details">
+                    <h4>¿Qué registrar?</h4>
+                    <ul>
+                        <li>Mapas de calor</li>
+                        <li>Identificación de zonas rojas</li>
+                        <li>Análisis de estructuras criminales</li>
+                        <li>Patrones de modus operandi</li>
+                        <li>Alertas tempranas</li>
+                    </ul>
+                    
+                    <div class="card card-warning">
+                        <h4>🔐 Clasificación de Seguridad</h4>
+                        <ul>
+                            <li>Determine el nivel de reserva del documento</li>
+                            <li>No comparta información sensible por canales inseguros</li>
+                            <li>Use fuentes oficiales verificadas</li>
+                            <li>Documente la cadena de mando de estructuras</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eje-card" onclick="toggleEje('eje4')">
+                <h3>🤝 Eje 4: Coordinación Interinstitucional y Judicialización</h3>
+                <p>Actividades de coordinación entre entidades y avances judiciales</p>
+                <div id="eje4" class="eje-details">
+                    <h4>¿Qué registrar?</h4>
+                    <ul>
+                        <li>Comités de seguridad</li>
+                        <li>Mesas de trabajo interinstitucionales</li>
+                        <li>Operativos conjuntos</li>
+                        <li>Avances en judicialización</li>
+                        <li>Intercambio de información</li>
+                    </ul>
